@@ -1,0 +1,60 @@
+/* CRT Scanlines Effect */
+.scanlines {
+    background: linear-gradient(to bottom, rgba(255,255,255,0), rgba(255,255,255,0) 50%, rgba(0,0,0,0.2) 50%, rgba(0,0,0,0.2));
+    background-size: 100% 4px;
+}
+.vignette {
+    background: radial-gradient(circle, transparent 50%, rgba(0,0,0,0.85) 150%);
+}
+
+/* Custom Scrollbar */
+.custom-scrollbar::-webkit-scrollbar { width: 6px; }
+.custom-scrollbar::-webkit-scrollbar-track { background: transparent; }
+.custom-scrollbar::-webkit-scrollbar-thumb { background: rgba(255, 0, 127, 0.3); border-radius: 10px; }
+.custom-scrollbar::-webkit-scrollbar-thumb:hover { background: rgba(255, 0, 127, 0.6); }
+
+/* Glowing Text */
+.glow-text-pink { color: #ff007f; text-shadow: 0 0 10px rgba(255, 0, 127, 0.6); }
+.glow-text-green { color: #4af626; text-shadow: 0 0 10px rgba(74, 246, 38, 0.6); }
+.glow-text-white { color: #e2e8f0; text-shadow: 0 0 5px rgba(255, 255, 255, 0.3); }
+
+/* Fade Ins */
+.fade-in-line { animation: fadeIn 0.3s ease-in forwards; }
+@keyframes fadeIn { from { opacity: 0; transform: translateY(5px); } to { opacity: 1; transform: translateY(0); } }
+
+/* Cursor override */
+#cursor { animation: blink 1s step-end infinite; }
+@keyframes blink { 0%, 100% { opacity: 1; } 50% { opacity: 0; } }
+
+/* NEW: Expensive RGB Border Glow */
+@keyframes rgbGlow {
+    0%   { box-shadow: 0 0 20px rgba(74, 246, 38, 0.2); border-color: rgba(74, 246, 38, 0.3); }
+    33%  { box-shadow: 0 0 25px rgba(255, 0, 127, 0.2); border-color: rgba(255, 0, 127, 0.3); }
+    66%  { box-shadow: 0 0 20px rgba(168, 85, 247, 0.2); border-color: rgba(168, 85, 247, 0.3); }
+    100% { box-shadow: 0 0 25px rgba(255, 0, 0, 0.2); border-color: rgba(255, 0, 0, 0.3); }
+}
+.animate-rgb-glow {
+    animation: rgbGlow 6s infinite alternate ease-in-out;
+}
+
+/* NEW: Love Glitch Effect */
+@keyframes system-glitch {
+    0% { transform: translate(0); filter: drop-shadow(0 0 0); }
+    20% { transform: translate(-3px, 2px); filter: drop-shadow(3px 0 rgba(255,0,127,0.8)) drop-shadow(-3px 0 cyan); }
+    40% { transform: translate(-3px, -2px); }
+    60% { transform: translate(3px, 2px); filter: drop-shadow(-3px 0 rgba(255,0,127,0.8)) drop-shadow(3px 0 cyan); }
+    80% { transform: translate(3px, -2px); }
+    100% { transform: translate(0); filter: drop-shadow(0 0 0); }
+}
+.glitch-active {
+    animation: system-glitch 0.15s infinite linear;
+}
+
+/* NEW: Notification Slide In */
+@keyframes slideIn {
+    from { transform: translateX(120%); opacity: 0; }
+    to { transform: translateX(0); opacity: 1; }
+}
+.notif-card {
+    animation: slideIn 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275) forwards;
+}
